@@ -1,12 +1,24 @@
+// Andrew Mcdaniel , 12/1/26  computer science lab 6.
+
 #include <iostream>
 #include <fstream>
 #include <string>
 #include <iomanip>
 
+// prototypes
 
+//precontitions = was called in the main fuction
+// posticontions = reads in the data from the file BinaryIn.dat
 void readIn();
+
+//precontitions = that the binary had been read in
+// posticontions = outputs the numaric value of the bynary string
 int math(char x, int& z);
+
+//precontitions = assumse that there is a numaric value
+// posticontions = prints the numarical value to the screen with appropriat spacing
 void output(std::string binStr,int z);
+
 
 int main()
 { 
@@ -15,6 +27,8 @@ int main()
 	return 0;
 }
 
+// the is the def for the readIn function, this will read in the data from the file BinaryIn.dat
+// then out put the heading and keeps track of the curent variable while in the calculation loop
 void readIn()
 {
 	std::ifstream infile;
@@ -67,7 +81,8 @@ void readIn()
 	infile.close();
 }
 
-
+// the def for the math function, this function will take the binary string 
+// then do the math to get the numaric value
 int math(char x, int& z)
 {
 	if(x == '1')
@@ -86,6 +101,8 @@ int math(char x, int& z)
 	}
 	return 0;
 }
+
+// the def for output function, this will print out the binary string and its numaric value in two collums
 void output(std::string binStr, int z)
 {
 	int spaces = 20 - binStr.length();
